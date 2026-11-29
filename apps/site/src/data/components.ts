@@ -1,5 +1,5 @@
 /** 문서 사이트의 컴포넌트 목록. 갤러리, 페이지 머리말(배지)에서 쓴다. */
-export type Category = '동작' | '폼' | '오버레이' | '피드백' | '구조' | '탐색';
+export type Category = '텍스트' | '동작' | '폼' | '오버레이' | '피드백' | '구조' | '탐색';
 
 export interface ComponentMeta {
   slug: string;
@@ -10,12 +10,28 @@ export interface ComponentMeta {
   radix?: string;
   /** WAI-ARIA APG 패턴 */
   apg?: string;
+  /** packages/react/src 아래 소스 폴더. 생략하면 slug 와 같다. */
+  dir?: string;
 }
 
 const radix = (name: string) => `https://www.radix-ui.com/primitives/docs/components/${name}`;
 const apg = (name: string) => `https://www.w3.org/WAI/ARIA/apg/patterns/${name}/`;
 
 export const COMPONENTS: ComponentMeta[] = [
+  {
+    slug: 'heading',
+    name: 'Heading',
+    summary: '단계와 크기를 따로 정하는 제목',
+    category: '텍스트',
+    dir: 'typography',
+  },
+  {
+    slug: 'text',
+    name: 'Text',
+    summary: '본문·보조 텍스트',
+    category: '텍스트',
+    dir: 'typography',
+  },
   {
     slug: 'button',
     name: 'Button',
@@ -238,6 +254,14 @@ export const COMPONENTS: ComponentMeta[] = [
   { slug: 'pagination', name: 'Pagination', summary: '여러 페이지 사이 이동', category: '탐색' },
 ];
 
-export const CATEGORIES: Category[] = ['동작', '폼', '오버레이', '피드백', '구조', '탐색'];
+export const CATEGORIES: Category[] = [
+  '텍스트',
+  '동작',
+  '폼',
+  '오버레이',
+  '피드백',
+  '구조',
+  '탐색',
+];
 
 export const findComponent = (slug: string) => COMPONENTS.find((c) => c.slug === slug);

@@ -8,7 +8,7 @@ const HIDDEN = [
 
 export default function CollapsedExample() {
   return (
-    <Breadcrumb.Root>
+    <Breadcrumb.Root aria-label="현재 위치 (줄인 경로)">
       <Breadcrumb.List>
         <Breadcrumb.Item>
           <Breadcrumb.Link href="#home">홈</Breadcrumb.Link>

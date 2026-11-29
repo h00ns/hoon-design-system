@@ -136,14 +136,15 @@ export function PrimitivePalette() {
               {keys.map((k) => {
                 const hex = String(LIGHT[k]);
                 const step = k.split('-').pop();
-                const onDark = contrast(hex, '#ffffff') > contrast(hex, '#111418');
+                // 흑·백 중 대비가 더 높은 쪽. 중간 회색에서도 4.5:1 을 넘는다
+                const onDark = contrast(hex, '#ffffff') > contrast(hex, '#000000');
                 return (
                   <div
                     key={k}
                     title={`var(${cssVar(k)})`}
                     style={{
                       background: hex,
-                      color: onDark ? '#fff' : '#111418',
+                      color: onDark ? '#fff' : '#000',
                       borderRadius: 6,
                       padding: '28px 6px 6px',
                       boxShadow: 'inset 0 0 0 1px rgba(0,0,0,.06)',
@@ -152,7 +153,7 @@ export function PrimitivePalette() {
                     }}
                   >
                     <div style={{ fontWeight: 700 }}>{step}</div>
-                    <div style={{ opacity: 0.85 }}>{hex}</div>
+                    <div>{hex}</div>
                   </div>
                 );
               })}
@@ -256,6 +257,70 @@ export function TypeScale() {
   );
 }
 
+export function LetterSpacings() {
+  return (
+    <Table head={['토큰', '값', '예시 (24px)']}>
+      {keysWith('font-letter-spacing-').map((k) => (
+        <tr key={k}>
+          <td style={td}>
+            <Code>{cssVar(k)}</Code>
+          </td>
+          <td style={{ ...td, ...mono, ...muted }}>{String(LIGHT[k])}</td>
+          <td
+            style={{
+              ...td,
+              fontSize: 24,
+              fontWeight: 700,
+              lineHeight: 1.3,
+              letterSpacing: `var(${cssVar(k)})`,
+              fontFamily: 'var(--hds-font-family-sans)',
+            }}
+          >
+            결제 수단 관리
+          </td>
+        </tr>
+      ))}
+    </Table>
+  );
+}
+
+/** 글자 스타일 토큰. 예시는 실제 .hds-heading·.hds-text 클래스로 그린다. */
+export function TextStyles() {
+  const rows = [
+    ...['4xl', '3xl', '2xl', 'xl', 'lg', 'md', 'sm'].map((s) => ({ group: 'heading', size: s })),
+    ...['xl', 'lg', 'md', 'sm', 'xs'].map((s) => ({ group: 'body', size: s })),
+  ];
+  const val = (k: string) => String(LIGHT[k] ?? '');
+  return (
+    <Table head={['스타일', '크기 / 행간 / 자간 / 굵기', '예시']}>
+      {rows.map(({ group, size }) => {
+        const k = `text-${group}-${size}`;
+        const px = parseFloat(val(`${k}-size`)) * 16;
+        return (
+          <tr key={k}>
+            <td style={td}>
+              <Code>{`${group}-${size}`}</Code>
+            </td>
+            <td style={{ ...td, ...mono, ...muted, whiteSpace: 'nowrap' }}>
+              {px}px / {val(`${k}-line-height`)} / {val(`${k}-letter-spacing`)}
+              {group === 'heading' ? ` / ${val(`${k}-weight`)}` : ''}
+            </td>
+            <td style={{ ...td, color: 'var(--hds-color-fg-default)' }}>
+              <div
+                className={group === 'heading' ? 'hds-heading' : 'hds-text'}
+                data-size={size}
+                style={{ fontFamily: 'var(--hds-font-family-sans)' }}
+              >
+                {group === 'heading' ? '결제 수단 관리' : '카드는 최대 3개까지 등록할 수 있어요.'}
+              </div>
+            </td>
+          </tr>
+        );
+      })}
+    </Table>
+  );
+}
+
 export function FontWeights() {
   return (
     <Table head={['토큰', '값', '예시']}>
@@ -318,7 +383,7 @@ export function LineHeights() {
 /* ── Spacing ───────────────────────────────── */
 export function SpacingScale() {
   return (
-    <Table head={['토큰', '값', '']}>
+    <Table head={['토큰', '값', '미리보기']}>
       {keysWith('space-').map((k) => (
         <tr key={k}>
           <td style={td}>
@@ -345,7 +410,7 @@ export function SpacingScale() {
 
 export function ControlSizes() {
   return (
-    <Table head={['토큰', '값', '']}>
+    <Table head={['토큰', '값', '미리보기']}>
       {keysWith('size-control-').map((k) => (
         <tr key={k}>
           <td style={td}>

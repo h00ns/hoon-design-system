@@ -24,7 +24,8 @@ export default function BasicExample() {
     <Accordion.Root type="single" collapsible style={{ width: '100%', maxWidth: 520 }}>
       {FAQ.map((item) => (
         <Accordion.Item key={item.value} value={item.value}>
-          <Accordion.Trigger>{item.question}</Accordion.Trigger>
+          {/* 제목 단계는 놓이는 위치에 맞춘다. 여기서는 페이지 제목 바로 아래라 h2 */}
+          <Accordion.Trigger headingLevel={2}>{item.question}</Accordion.Trigger>
           <Accordion.Content>{item.answer}</Accordion.Content>
         </Accordion.Item>
       ))}

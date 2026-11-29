@@ -5,7 +5,13 @@ sidebar:
   order: 2
 ---
 
-import { FontWeights, LineHeights, TypeScale } from '../../../components/tokens';
+import {
+  FontWeights,
+  LetterSpacings,
+  LineHeights,
+  TextStyles,
+  TypeScale,
+} from '../../../components/tokens';
 
 ## 글꼴
 
@@ -36,6 +42,46 @@ Pretendard 는 번들에 포함하지 않는다. 쓰려면 앱에서 직접 불�
 ## 행간
 
 <LineHeights />
+
+## 자간
+
+큰 제목은 글자 사이가 벌어져 보이므로 살짝 좁힌다. 본문은 기본값(0)을 쓴다.
+
+<LetterSpacings />
+
+## 글자 스타일
+
+크기·행간·자간·굵기를 역할별로 묶은 토큰이다. 화면마다 조합을 새로 정하지 않도록 [Heading](/components/heading/) 과 [Text](/components/text/) 컴포넌트, `.hds-heading`·`.hds-text` 클래스가 이 토큰을 쓴다.
+
+<TextStyles />
+
+```css
+/* 컴포넌트 없이 직접 쓸 때 */
+.card-title {
+  font-size: var(--hds-text-heading-lg-size);
+  line-height: var(--hds-text-heading-lg-line-height);
+  letter-spacing: var(--hds-text-heading-lg-letter-spacing);
+  font-weight: var(--hds-text-heading-lg-weight);
+}
+```
+
+## 컴포넌트로 쓰기
+
+제목은 `Heading`, 본문은 `Text` 를 쓴다. 제목 단계(`as`)는 문서 구조로, 보이는 크기(`size`)는 디자인으로 따로 정한다.
+
+```tsx
+import { Heading, Text } from '@hoon-ds/react';
+
+<Heading as="h2">결제 수단</Heading>
+<Text size="sm" tone="muted">카드는 최대 3개까지 등록할 수 있어요.</Text>
+```
+
+React 없이 쓸 때는 같은 클래스와 data 속성을 붙인다.
+
+```html
+<h2 class="hds-heading" data-size="2xl">결제 수단</h2>
+<p class="hds-text" data-size="sm" data-tone="muted">카드는 최대 3개까지 등록할 수 있어요.</p>
+```
 
 ## 한글 줄바꿈
 

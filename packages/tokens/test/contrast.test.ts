@@ -116,6 +116,14 @@ const PAIRS: Array<[string, string, number]> = [
   ['fg-default', 'warning-subtle', TEXT],
   ['fg-default', 'neutral-subtle-hover', TEXT],
 
+  // Text·Heading 의 tone: 페이지·회색 영역·카드 어디에 놓여도 읽혀야 한다
+  ['success-fg', 'bg-subtle', TEXT],
+  ['success-fg', 'bg-raised', TEXT],
+  ['warning-fg', 'bg-subtle', TEXT],
+  ['warning-fg', 'bg-raised', TEXT],
+  ['critical-fg', 'bg-subtle', TEXT],
+  ['fg-muted', 'bg-muted', TEXT],
+
   ['border-control', 'bg-default', UI],
   ['border-control', 'bg-subtle', UI],
   ['focus-ring', 'bg-default', UI],

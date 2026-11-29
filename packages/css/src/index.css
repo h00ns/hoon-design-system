@@ -9,6 +9,7 @@
 @layer hds.base, hds.components;
 
 @import './components/visually-hidden.css' layer(hds.components);
+@import './components/typography.css' layer(hds.components);
 @import './components/button.css' layer(hds.components);
 @import './components/icon-button.css' layer(hds.components);
 @import './components/spinner.css' layer(hds.components);

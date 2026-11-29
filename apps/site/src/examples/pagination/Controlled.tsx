@@ -14,7 +14,12 @@ export default function ControlledExample() {
       <p style={{ margin: 0 }}>
         전체 {TOTAL}건 중 {from}~{to}번째
       </p>
-      <Pagination count={Math.ceil(TOTAL / PAGE_SIZE)} page={page} onPageChange={setPage} />
+      <Pagination
+        count={Math.ceil(TOTAL / PAGE_SIZE)}
+        page={page}
+        onPageChange={setPage}
+        aria-label="주문 목록 페이지"
+      />
     </div>
   );
 }

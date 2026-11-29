@@ -1,0 +1,205 @@
+/*
+ * Heading · Text
+ * <h2 class="hds-heading" data-size="2xl">결제 수단</h2>
+ * <p class="hds-text" data-size="sm" data-tone="muted">카드는 최대 3개까지 등록할 수 있어요.</p>
+ *
+ * - 태그(제목 단계)와 보이는 크기는 따로 정한다. 크기를 위해 제목 단계를 바꾸지 않는다.
+ * - data-size·data-tone·data-weight 가 없으면 부모의 글자 크기·색·굵기를 그대로 따른다.
+ * - 크기·행간·자간·굵기 조합은 글자 스타일 토큰(--hds-text-*)에서 온다.
+ */
+.hds-heading,
+.hds-text {
+  margin: 0;
+}
+
+.hds-heading {
+  /* 제목은 줄 길이를 고르게: 마지막 줄에 한 단어만 남지 않는다 */
+  text-wrap: balance;
+}
+
+.hds-text {
+  /* 본문은 마지막 줄이 너무 짧아지지 않게 */
+  text-wrap: pretty;
+}
+
+/* ── Heading 크기 (기본값은 제목 단계에 맞춰 React 가 정한다) ── */
+.hds-heading[data-size='4xl'] {
+  font-size: var(--hds-text-heading-4xl-size);
+  line-height: var(--hds-text-heading-4xl-line-height);
+  letter-spacing: var(--hds-text-heading-4xl-letter-spacing);
+  font-weight: var(--hds-text-heading-4xl-weight);
+}
+
+.hds-heading[data-size='3xl'] {
+  font-size: var(--hds-text-heading-3xl-size);
+  line-height: var(--hds-text-heading-3xl-line-height);
+  letter-spacing: var(--hds-text-heading-3xl-letter-spacing);
+  font-weight: var(--hds-text-heading-3xl-weight);
+}
+
+.hds-heading[data-size='2xl'] {
+  font-size: var(--hds-text-heading-2xl-size);
+  line-height: var(--hds-text-heading-2xl-line-height);
+  letter-spacing: var(--hds-text-heading-2xl-letter-spacing);
+  font-weight: var(--hds-text-heading-2xl-weight);
+}
+
+.hds-heading[data-size='xl'] {
+  font-size: var(--hds-text-heading-xl-size);
+  line-height: var(--hds-text-heading-xl-line-height);
+  letter-spacing: var(--hds-text-heading-xl-letter-spacing);
+  font-weight: var(--hds-text-heading-xl-weight);
+}
+
+.hds-heading[data-size='lg'] {
+  font-size: var(--hds-text-heading-lg-size);
+  line-height: var(--hds-text-heading-lg-line-height);
+  letter-spacing: var(--hds-text-heading-lg-letter-spacing);
+  font-weight: var(--hds-text-heading-lg-weight);
+}
+
+.hds-heading[data-size='md'] {
+  font-size: var(--hds-text-heading-md-size);
+  line-height: var(--hds-text-heading-md-line-height);
+  letter-spacing: var(--hds-text-heading-md-letter-spacing);
+  font-weight: var(--hds-text-heading-md-weight);
+}
+
+.hds-heading[data-size='sm'] {
+  font-size: var(--hds-text-heading-sm-size);
+  line-height: var(--hds-text-heading-sm-line-height);
+  letter-spacing: var(--hds-text-heading-sm-letter-spacing);
+  font-weight: var(--hds-text-heading-sm-weight);
+}
+
+/* ── Text 크기 (없으면 부모를 따른다) ── */
+.hds-text[data-size='xl'] {
+  font-size: var(--hds-text-body-xl-size);
+  line-height: var(--hds-text-body-xl-line-height);
+  letter-spacing: var(--hds-text-body-xl-letter-spacing);
+}
+
+.hds-text[data-size='lg'] {
+  font-size: var(--hds-text-body-lg-size);
+  line-height: var(--hds-text-body-lg-line-height);
+  letter-spacing: var(--hds-text-body-lg-letter-spacing);
+}
+
+.hds-text[data-size='md'] {
+  font-size: var(--hds-text-body-md-size);
+  line-height: var(--hds-text-body-md-line-height);
+  letter-spacing: var(--hds-text-body-md-letter-spacing);
+}
+
+.hds-text[data-size='sm'] {
+  font-size: var(--hds-text-body-sm-size);
+  line-height: var(--hds-text-body-sm-line-height);
+  letter-spacing: var(--hds-text-body-sm-letter-spacing);
+}
+
+.hds-text[data-size='xs'] {
+  font-size: var(--hds-text-body-xs-size);
+  line-height: var(--hds-text-body-xs-line-height);
+  letter-spacing: var(--hds-text-body-xs-letter-spacing);
+}
+
+/* ── 굵기 ── */
+:is(.hds-heading, .hds-text)[data-weight='regular'] {
+  font-weight: var(--hds-font-weight-regular);
+}
+
+:is(.hds-heading, .hds-text)[data-weight='medium'] {
+  font-weight: var(--hds-font-weight-medium);
+}
+
+:is(.hds-heading, .hds-text)[data-weight='semibold'] {
+  font-weight: var(--hds-font-weight-semibold);
+}
+
+:is(.hds-heading, .hds-text)[data-weight='bold'] {
+  font-weight: var(--hds-font-weight-bold);
+}
+
+/* ── 행간 (Text 전용, 크기 기본값을 덮어쓴다) ── */
+.hds-text[data-leading='tight'] {
+  line-height: var(--hds-font-line-height-tight);
+}
+
+.hds-text[data-leading='snug'] {
+  line-height: var(--hds-font-line-height-snug);
+}
+
+.hds-text[data-leading='normal'] {
+  line-height: var(--hds-font-line-height-normal);
+}
+
+.hds-text[data-leading='relaxed'] {
+  line-height: var(--hds-font-line-height-relaxed);
+}
+
+/* ── 색 ── */
+:is(.hds-heading, .hds-text)[data-tone='default'] {
+  color: var(--hds-color-fg-default);
+}
+
+:is(.hds-heading, .hds-text)[data-tone='muted'] {
+  color: var(--hds-color-fg-muted);
+}
+
+:is(.hds-heading, .hds-text)[data-tone='accent'] {
+  color: var(--hds-color-accent-fg);
+}
+
+:is(.hds-heading, .hds-text)[data-tone='success'] {
+  color: var(--hds-color-success-fg);
+}
+
+:is(.hds-heading, .hds-text)[data-tone='warning'] {
+  color: var(--hds-color-warning-fg);
+}
+
+:is(.hds-heading, .hds-text)[data-tone='critical'] {
+  color: var(--hds-color-critical-fg);
+}
+
+/* ── 정렬 ── */
+:is(.hds-heading, .hds-text)[data-align='start'] {
+  text-align: start;
+}
+
+:is(.hds-heading, .hds-text)[data-align='center'] {
+  text-align: center;
+}
+
+:is(.hds-heading, .hds-text)[data-align='end'] {
+  text-align: end;
+}
+
+/* ── 숫자 폭 고정 (금액·시간처럼 세로로 맞춰야 하는 숫자) ── */
+.hds-text[data-numeric='tabular'] {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── 말줄임 ──
+ * 잘린 부분도 DOM 에는 그대로 있어 스크린리더는 전체를 읽는다.
+ * 눈으로 보는 사용자를 위해 전체 내용을 볼 방법(상세 화면, Tooltip 등)을 따로 둔다. */
+:is(.hds-heading, .hds-text)[data-truncate] {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:is(.hds-heading, .hds-text)[data-line-clamp] {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--hds-line-clamp);
+  line-clamp: var(--hds-line-clamp);
+}
+
+/* 인라인 요소는 너비가 없어 잘리지 않으므로 블록처럼 만든다 */
+.hds-text:is(span, strong, em, small)[data-truncate] {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: bottom;
+}

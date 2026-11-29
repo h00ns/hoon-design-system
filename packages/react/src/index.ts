@@ -3,6 +3,7 @@ export * from './field';
 export * from './icon-button';
 export * from './spinner';
 export * from './visually-hidden';
+export * from './typography';
 export * from './input';
 export * from './textarea';
 export * from './checkbox';

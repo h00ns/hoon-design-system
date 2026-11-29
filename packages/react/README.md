@@ -20,7 +20,17 @@ import { Button } from '@hoon-ds/react';
 - Next.js App Router 에서 바로 사용 가능 (`'use client'` 포함)
 - 키보드(WAI-ARIA APG) · 스크린리더 · 다크 모드 · 동작 줄이기 · Windows 고대비 지원
 
-**컴포넌트:** Button, IconButton, Field, Input, Textarea, Checkbox, RadioGroup, Switch, Select, Dialog, AlertDialog, Popover, Tooltip, DropdownMenu, Toast, Alert, Spinner, Skeleton, Tabs, Accordion, Badge, Avatar, Separator, VisuallyHidden
+## 컴포넌트
+
+- **텍스트**: Heading, Text
+- **동작**: Button, IconButton
+- **폼**: Field, Input, Textarea, Checkbox, RadioGroup, Switch, Select, Combobox, Slider, ToggleGroup
+- **오버레이**: Dialog, AlertDialog, Sheet, Popover, Tooltip, HoverCard, DropdownMenu
+- **피드백**: Toast, Alert, Progress, Spinner, Skeleton
+- **구조**: Card, Table, Tabs, Accordion, Collapsible, ScrollArea, Separator, Badge, Avatar, Kbd, VisuallyHidden
+- **탐색**: Link, Breadcrumb, Pagination
+
+문서: https://h00ns.github.io/hoon-design-system/components/
 
 ## License
 

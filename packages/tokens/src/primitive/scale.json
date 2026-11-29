@@ -1,7 +1,5 @@
 {
   "space": {
-    "$type": "dimension",
-    "$description": "4px 그리드. rem 단위라 사용자 글꼴 크기 설정을 따른다.",
     "0": {
       "$value": "0rem"
     },
@@ -34,7 +32,9 @@
     },
     "16": {
       "$value": "4rem"
-    }
+    },
+    "$type": "dimension",
+    "$description": "4px 그리드. rem 단위라 사용자 글꼴 크기 설정을 따른다."
   },
   "radius": {
     "$type": "dimension",
@@ -145,13 +145,35 @@
     "line-height": {
       "$type": "number",
       "tight": {
-        "$value": 1.25
+        "$value": 1.25,
+        "$description": "큰 제목"
+      },
+      "snug": {
+        "$value": 1.4,
+        "$description": "작은 제목, 한 줄짜리 UI 텍스트"
       },
       "normal": {
-        "$value": 1.5
+        "$value": 1.5,
+        "$description": "본문 기본"
       },
       "relaxed": {
-        "$value": 1.7
+        "$value": 1.7,
+        "$description": "긴 글 (한글 장문)"
+      }
+    },
+    "letter-spacing": {
+      "$type": "dimension",
+      "tight": {
+        "$value": "-0.02em",
+        "$description": "큰 제목 (3xl 이상)"
+      },
+      "snug": {
+        "$value": "-0.01em",
+        "$description": "중간 제목 (xl~2xl)"
+      },
+      "normal": {
+        "$value": "0em",
+        "$description": "본문과 작은 제목"
       }
     }
   },

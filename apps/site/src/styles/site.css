@@ -58,8 +58,8 @@
   --sl-color-black: #fbfbfc;
 
   --sl-color-accent-low: #ebf2fe;
-  --sl-color-accent: #3375db;
-  --sl-color-accent-high: #215eba;
+  --sl-color-accent: #215eba; /* = accent-solid(blue-700). blue-600 은 배경 대비 4.3:1 로 부족 */
+  --sl-color-accent-high: #154894;
 
   --sl-color-bg-nav: color-mix(in oklab, var(--sl-color-black) 80%, transparent);
   --sl-color-bg-sidebar: var(--sl-color-black);
@@ -601,6 +601,11 @@ site-search button[data-open-modal] {
 .starlight-aside {
   border-radius: 12px;
   border-inline-start-width: 3px;
+}
+
+/* 색 배경 위 링크는 한 단계 진하게 (라이트 note 배경 위 accent 는 4.3:1) */
+:root[data-theme='light'] .starlight-aside a {
+  color: var(--sl-color-accent-high);
 }
 
 /* ── 이전/다음 ─────────────────────────────────── */

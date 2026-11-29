@@ -17,7 +17,7 @@ const SECTION_LABEL: Record<string, string> = {
 const slug = id.split('/')[1];
 const meta = section === 'components' && slug ? findComponent(slug) : undefined;
 const source = meta
-  ? `https://github.com/h00ns/hoon-design-system/tree/main/packages/react/src/${meta.slug}`
+  ? `https://github.com/h00ns/hoon-design-system/tree/main/packages/react/src/${meta.dir ?? meta.slug}`
   : undefined;
 const links = [
   meta?.apg && { label: 'WAI-ARIA 패턴', href: meta.apg },
@@ -53,3 +53,53 @@ const links = [
     )
   }
 </header>
+
+<script>
+  /*
+   * Expressive Code 는 가로로 넘치는 코드 블록에 tabindex·role="region" 을 붙이지만 이름은 붙이지 않는다.
+   * 이름 없는 영역이 여러 개면 스크린리더 사용자가 구분할 수 없으므로(landmark-unique),
+   * 가장 가까운 앞쪽 제목으로 "○○ 코드" 라는 이름을 붙인다. 영역이 풀리면 이름도 뗀다.
+   */
+  const LABELLED = 'data-code-label';
+
+  function nearestHeading(el: Element) {
+    const headings = document.querySelectorAll('main :is(h1, h2, h3, h4)');
+    let found = '';
+    for (const h of headings) {
+      if (h.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING) found = h.textContent?.trim() ?? '';
+      else break;
+    }
+    return found;
+  }
+
+  function labelCodeRegions() {
+    const used = new Map<string, number>();
+    document.querySelectorAll<HTMLElement>('.expressive-code pre').forEach((pre) => {
+      const isRegion = pre.getAttribute('role') === 'region';
+      if (!isRegion) {
+        if (pre.hasAttribute(LABELLED)) {
+          pre.removeAttribute('aria-label');
+          pre.removeAttribute(LABELLED);
+        }
+        return;
+      }
+      if (pre.hasAttribute('aria-label') && !pre.hasAttribute(LABELLED)) return;
+      const base = `${nearestHeading(pre) || '예시'} 코드`;
+      const n = (used.get(base) ?? 0) + 1;
+      used.set(base, n);
+      pre.setAttribute('aria-label', n === 1 ? base : `${base} ${n}`);
+      pre.setAttribute(LABELLED, '');
+    });
+  }
+
+  let scheduled = false;
+  new MutationObserver(() => {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(() => {
+      scheduled = false;
+      labelCodeRegions();
+    });
+  }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['role'] });
+  labelCodeRegions();
+</script>

@@ -21,7 +21,9 @@ const {
   Collapsible,
   Combobox,
   Kbd,
+  Heading,
   Link,
+  Text,
   Pagination,
   Progress,
   ScrollArea,
@@ -384,6 +386,26 @@ export const DEMOS: Record<string, () => ReactNode> = {
     <p className="g-muted" style={{ margin: 0 }}>
       자세한 내용은 <Link href="#guide">사용 가이드</Link>를 보세요.
     </p>
+  ),
+  heading: () => (
+    <div className="g-col" style={{ gap: 2, alignItems: 'flex-start' }}>
+      <Heading as="h3" size="xl">
+        결제 수단
+      </Heading>
+      <Text size="sm" tone="muted">
+        카드는 최대 3개까지
+      </Text>
+    </div>
+  ),
+  text: () => (
+    <div className="g-col" style={{ gap: 4, alignItems: 'flex-start' }}>
+      <Text size="lg" weight="semibold" numeric="tabular">
+        12,900원
+      </Text>
+      <Text size="sm" tone="success">
+        결제 완료
+      </Text>
+    </div>
   ),
   kbd: () => (
     <div className="g-row">
