@@ -112,7 +112,6 @@ export const Password: Story = {
             <IconButton
               size="sm"
               aria-label={visible ? '비밀번호 숨기기' : '비밀번호 보기'}
-              aria-pressed={visible}
               onClick={() => setVisible((v) => !v)}
             >
               <EyeIcon off={visible} />

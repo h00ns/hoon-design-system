@@ -1,12 +1,5 @@
+import { ChevronDownIcon } from '@hoon-ds/icons';
 import { Collapsible } from '@hoon-ds/react';
-
-function ChevronIcon() {
-  return (
-    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-      <path d="m4 6 4 4 4-4" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
 
 export default function BasicExample() {
   return (
@@ -14,7 +7,7 @@ export default function BasicExample() {
       <p style={{ margin: 0 }}>주문 3건이 배송 중입니다.</p>
       <Collapsible.Trigger>
         상세 보기
-        <ChevronIcon />
+        <ChevronDownIcon />
       </Collapsible.Trigger>
       <Collapsible.Content>
         <ul style={{ margin: 0 }}>

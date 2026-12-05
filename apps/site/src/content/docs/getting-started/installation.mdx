@@ -5,7 +5,7 @@ sidebar:
   order: 2
 ---
 
-import { Aside, Steps, TabItem, Tabs } from '@astrojs/starlight/components';
+import { Aside, Code, Steps, TabItem, Tabs } from '@astrojs/starlight/components';
 
 <Steps>
 
@@ -13,17 +13,17 @@ import { Aside, Steps, TabItem, Tabs } from '@astrojs/starlight/components';
 
    <Tabs syncKey="pkg">
      <TabItem label="pnpm">
-       ```bash pnpm add @hoon-ds/react @hoon-ds/css @hoon-ds/tokens ```
+       <Code code="pnpm add @hoon-ds/react @hoon-ds/css @hoon-ds/tokens" lang="bash" />
      </TabItem>
      <TabItem label="npm">
-       ```bash npm install @hoon-ds/react @hoon-ds/css @hoon-ds/tokens ```
+       <Code code="npm install @hoon-ds/react @hoon-ds/css @hoon-ds/tokens" lang="bash" />
      </TabItem>
      <TabItem label="yarn">
-       ```bash yarn add @hoon-ds/react @hoon-ds/css @hoon-ds/tokens ```
+       <Code code="yarn add @hoon-ds/react @hoon-ds/css @hoon-ds/tokens" lang="bash" />
      </TabItem>
    </Tabs>
 
-   `react`, `react-dom` 18.2 이상 또는 19 가 필요하다.
+   `react`, `react-dom` 18.2 이상 또는 19 가 필요하다. 아이콘이 필요하면 [`@hoon-ds/icons`](/foundations/icons/) 를 추가로 설치한다.
 
 2. **스타일 불러오기**
 
@@ -51,7 +51,7 @@ import { Aside, Steps, TabItem, Tabs } from '@astrojs/starlight/components';
 
 ## Next.js (App Router)
 
-`@hoon-ds/react` 는 빌드 결과에 `'use client'` 가 들어 있어 서버 컴포넌트에서 바로 import 할 수 있다.
+`@hoon-ds/react` 는 컴포넌트 파일마다 `'use client'` 가 들어 있어 서버 컴포넌트에서 바로 import 할 수 있다. `Tabs.Root` 처럼 점으로 접근하는 부품도 그대로 쓴다.
 
 ```tsx title="app/layout.tsx"
 import '@hoon-ds/tokens/css';

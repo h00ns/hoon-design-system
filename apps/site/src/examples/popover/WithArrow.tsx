@@ -1,12 +1,5 @@
+import { InfoIcon } from '@hoon-ds/icons';
 import { IconButton, Popover } from '@hoon-ds/react';
-
-function InfoIcon() {
-  return (
-    <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-      <path d="M10 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16Zm0 7a1 1 0 0 0-1 1v4a1 1 0 1 0 2 0v-4a1 1 0 0 0-1-1Zm0-4a1.2 1.2 0 1 0 0 2.4A1.2 1.2 0 0 0 10 5Z" />
-    </svg>
-  );
-}
 
 export default function WithArrowExample() {
   return (

@@ -6,7 +6,8 @@
     "dev": "node scripts/generate-props.mjs && astro dev",
     "build": "node scripts/generate-props.mjs && astro build",
     "preview": "astro preview",
-    "typecheck": "node scripts/generate-props.mjs && astro check"
+    "typecheck": "node scripts/generate-props.mjs && astro check",
+    "a11y": "node scripts/a11y.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.10",
@@ -28,6 +29,8 @@
     "@astrojs/check": "^0.9.12",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
+    "axe-core": "^4.14.1",
+    "playwright-core": "^1.65.2",
     "react-docgen-typescript": "^2.4.0",
     "typescript": "~6.0.3"
   }

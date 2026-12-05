@@ -1,13 +1,5 @@
+import { SearchIcon } from '@hoon-ds/icons';
 import { Input } from '@hoon-ds/react';
-
-function SearchIcon() {
-  return (
-    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-      <circle cx="9" cy="9" r="5.5" />
-      <path d="m13.5 13.5 3.5 3.5" strokeLinecap="round" />
-    </svg>
-  );
-}
 
 export default function SlotsExample() {
   return (

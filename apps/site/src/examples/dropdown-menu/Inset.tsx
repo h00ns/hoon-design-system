@@ -1,12 +1,5 @@
+import { CopyIcon } from '@hoon-ds/icons';
 import { Button, DropdownMenu } from '@hoon-ds/react';
-
-function CopyIcon() {
-  return (
-    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-      <path d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
 
 export default function InsetExample() {
   return (
