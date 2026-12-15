@@ -99,6 +99,13 @@
   height: 0.4375rem;
   border-radius: var(--hds-radius-full);
   background-color: var(--hds-color-fg-on-accent);
+  animation: hds-radio-in var(--hds-duration-normal) var(--hds-easing-emphasized);
+}
+
+@keyframes hds-radio-in {
+  from {
+    transform: scale(0);
+  }
 }
 
 .hds-radio__control[data-disabled] {
@@ -136,6 +143,10 @@
 @media (prefers-reduced-motion: reduce) {
   .hds-radio__control {
     transition-duration: 0s;
+  }
+
+  .hds-radio__indicator {
+    animation: none;
   }
 }
 

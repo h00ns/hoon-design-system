@@ -15,7 +15,7 @@
  * - 코드가 길면 접힌 상태로 시작하고 "코드 펼치기" 로 연다.
  */
 import { Code } from '@astrojs/starlight/components';
-import { Desktop, Moon, Sun } from '@phosphor-icons/react/ssr';
+import { DesktopIcon, MoonIcon, SunIcon } from '@hoon-ds/icons';
 
 interface Props {
   /** 보여줄 소스 코드 (`?raw` import) */
@@ -37,15 +37,15 @@ const id = `preview-${Math.random().toString(36).slice(2, 9)}`;
   <div class="ds-preview__bar">
     <div class="ds-preview__themes" role="group" aria-label="예시 테마">
       <button type="button" data-preview-theme="" aria-pressed="true">
-        <Desktop size={14} weight="bold" aria-hidden="true" />
+        <DesktopIcon size={14} weight="bold" aria-hidden="true" />
         <span class="sr-only">페이지 테마 따르기</span>
       </button>
       <button type="button" data-preview-theme="light" aria-pressed="false">
-        <Sun size={14} weight="bold" aria-hidden="true" />
+        <SunIcon size={14} weight="bold" aria-hidden="true" />
         <span class="sr-only">라이트</span>
       </button>
       <button type="button" data-preview-theme="dark" aria-pressed="false">
-        <Moon size={14} weight="bold" aria-hidden="true" />
+        <MoonIcon size={14} weight="bold" aria-hidden="true" />
         <span class="sr-only">다크</span>
       </button>
     </div>

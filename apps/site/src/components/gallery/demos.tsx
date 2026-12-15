@@ -4,15 +4,15 @@
  */
 import * as DS from '@hoon-ds/react';
 import {
-  CheckCircle,
-  DotsThree,
-  GearSix,
-  Info,
-  TextB,
-  TextItalic,
-  TextUnderline,
-  X,
-} from '@phosphor-icons/react/ssr';
+  CheckCircleIcon,
+  CloseIcon,
+  DotsHorizontalIcon,
+  GearIcon,
+  InfoIcon,
+  TextBoldIcon,
+  TextItalicIcon,
+  TextUnderlineIcon,
+} from '@hoon-ds/icons';
 import type { ReactNode } from 'react';
 
 const {
@@ -62,10 +62,10 @@ export const DEMOS: Record<string, () => ReactNode> = {
   'icon-button': () => (
     <div className="g-row">
       <IconButton aria-label="설정" variant="secondary">
-        <GearSix weight="bold" />
+        <GearIcon weight="bold" />
       </IconButton>
       <IconButton aria-label="설정">
-        <GearSix weight="bold" />
+        <GearIcon weight="bold" />
       </IconButton>
     </div>
   ),
@@ -130,7 +130,7 @@ export const DEMOS: Record<string, () => ReactNode> = {
   accordion: () => (
     <Accordion.Root type="single" defaultValue="a" collapsible className="g-field">
       <Accordion.Item value="a">
-        <Accordion.Trigger>배송은 얼마나 걸리나요?</Accordion.Trigger>
+        <Accordion.Trigger>배송 기간</Accordion.Trigger>
         <Accordion.Content>평일 기준 1~2일</Accordion.Content>
       </Accordion.Item>
     </Accordion.Root>
@@ -207,7 +207,7 @@ export const DEMOS: Record<string, () => ReactNode> = {
   popover: () => (
     <div className="g-anchor">
       <IconButton aria-label="정보" variant="secondary" size="sm">
-        <Info weight="bold" />
+        <InfoIcon weight="bold" />
       </IconButton>
       <div className="g-surface g-bubble">
         <p className="g-surface__title">적립금 안내</p>
@@ -219,14 +219,14 @@ export const DEMOS: Record<string, () => ReactNode> = {
     <div className="g-anchor g-anchor--up">
       <span className="g-tip">설정</span>
       <IconButton aria-label="설정" variant="secondary">
-        <GearSix weight="bold" />
+        <GearIcon weight="bold" />
       </IconButton>
     </div>
   ),
   'dropdown-menu': () => (
     <div className="g-anchor">
       <IconButton aria-label="더보기" variant="secondary" size="sm">
-        <DotsThree weight="bold" />
+        <DotsHorizontalIcon weight="bold" />
       </IconButton>
       <ul className="g-surface g-menu">
         <li data-active>이름 바꾸기</li>
@@ -237,9 +237,9 @@ export const DEMOS: Record<string, () => ReactNode> = {
   ),
   toast: () => (
     <div className="g-surface g-toast">
-      <CheckCircle weight="fill" className="g-toast__icon" />
-      <span>링크를 복사했습니다</span>
-      <X weight="bold" className="g-toast__close" />
+      <CheckCircleIcon weight="fill" className="g-toast__icon" />
+      <span>복사했습니다</span>
+      <CloseIcon weight="bold" className="g-toast__close" />
     </div>
   ),
 
@@ -273,21 +273,27 @@ export const DEMOS: Record<string, () => ReactNode> = {
   'toggle-group': () => (
     <ToggleGroup.Root type="multiple" defaultValue={['bold']} aria-label="글자 스타일 예시">
       <ToggleGroup.Item value="bold" aria-label="굵게">
-        <TextB weight="bold" />
+        <TextBoldIcon weight="bold" />
       </ToggleGroup.Item>
       <ToggleGroup.Item value="italic" aria-label="기울임">
-        <TextItalic weight="bold" />
+        <TextItalicIcon weight="bold" />
       </ToggleGroup.Item>
       <ToggleGroup.Item value="underline" aria-label="밑줄">
-        <TextUnderline weight="bold" />
+        <TextUnderlineIcon weight="bold" />
       </ToggleGroup.Item>
     </ToggleGroup.Root>
   ),
   sheet: () => (
     <div className="g-sheet">
-      <div className="g-surface g-sheet__panel">
+      <div className="g-sheet__page">
+        <span />
+        <span />
+        <span />
+      </div>
+      <div className="g-sheet__panel">
         <p className="g-surface__title">필터</p>
-        <Skeleton style={{ width: '80%' }} />
+        <span className="g-sheet__line" />
+        <span className="g-sheet__line" />
         <Button size="sm">적용</Button>
       </div>
     </div>
@@ -317,17 +323,17 @@ export const DEMOS: Record<string, () => ReactNode> = {
     </Collapsible.Root>
   ),
   'scroll-area': () => (
-    <ScrollArea
-      type="always"
-      style={{ height: 96, width: '100%', maxWidth: 200 }}
-      aria-label="목록 예시"
-    >
-      <ul className="g-list">
-        {['서울', '부산', '대구', '인천', '광주', '대전', '울산'].map((c) => (
-          <li key={c}>{c}</li>
-        ))}
-      </ul>
-    </ScrollArea>
+    // 스크롤바는 브라우저에서 측정한 뒤에 그려지므로, 정적 썸네일에서는 모양만 흉내 낸다
+    <div className="g-scroll">
+      <ScrollArea type="always" style={{ height: 96 }} aria-label="목록 예시">
+        <ul className="g-list">
+          {['서울', '부산', '대구', '인천', '광주', '대전', '울산'].map((c) => (
+            <li key={c}>{c}</li>
+          ))}
+        </ul>
+      </ScrollArea>
+      <span className="g-scroll__bar" />
+    </div>
   ),
   card: () => (
     <Card.Root className="g-field" padding="sm">
@@ -378,8 +384,8 @@ export const DEMOS: Record<string, () => ReactNode> = {
     </Breadcrumb.Root>
   ),
   pagination: () => (
-    <div className="g-scale">
-      <Pagination count={5} defaultPage={2} size="sm" aria-label="페이지 예시" />
+    <div className="g-pagination">
+      <Pagination count={3} defaultPage={2} size="sm" aria-label="페이지 예시" />
     </div>
   ),
   link: () => (

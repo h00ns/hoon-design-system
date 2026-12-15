@@ -19,7 +19,6 @@
     "@hoon-ds/icons": "workspace:^",
     "@hoon-ds/react": "workspace:^",
     "@hoon-ds/tokens": "workspace:^",
-    "@phosphor-icons/react": "^2.1.10",
     "astro": "^7.4.13",
     "pretendard": "^1.3.9",
     "react": "^19.3.1",

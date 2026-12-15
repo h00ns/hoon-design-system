@@ -13,8 +13,16 @@ const KEYS = [
 ];
 
 /** 이 영역 안에서 누른 키를 키캡으로 보여준다. 컴포넌트는 모두 실제로 동작한다. */
+/** 포커스된 컨트롤의 보이는 이름 (체크박스·라디오는 레이블까지 포함한 줄 전체) */
+function nameOf(el: EventTarget | null) {
+  if (!(el instanceof HTMLElement)) return null;
+  const row = el.closest('.hds-checkbox, .hds-radio') ?? el;
+  return row.textContent?.trim() || null;
+}
+
 export default function KeyboardDemo() {
   const [pressed, setPressed] = useState<Set<string>>(new Set());
+  const [focused, setFocused] = useState<string | null>(null);
 
   const onKey = (down: boolean) => (e: React.KeyboardEvent) => {
     const k = KEYS.find((x) => x.key === e.key)?.key;
@@ -33,8 +41,23 @@ export default function KeyboardDemo() {
       className="kb-demo"
       onKeyDown={onKey(true)}
       onKeyUp={onKey(false)}
-      onBlur={() => setPressed(new Set())}
+      onFocus={(e) => setFocused(nameOf(e.target))}
+      onBlur={(e) => {
+        setPressed(new Set());
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocused(null);
+      }}
     >
+      {/* 스크린리더는 포커스 이동을 직접 읽으므로 이 줄은 눈으로만 본다 */}
+      <p className="kb-demo__status" aria-hidden="true" data-active={focused ? '' : undefined}>
+        <span className="kb-demo__dot" />
+        {focused ? (
+          <>
+            포커스 <strong>{focused}</strong>
+          </>
+        ) : (
+          '여기를 누른 뒤 Tab 으로 이동해 보세요'
+        )}
+      </p>
       <div className="kb-demo__keys" aria-hidden="true">
         {KEYS.map(({ key, label }) => (
           <kbd key={key} className="keycap" data-pressed={pressed.has(key) || undefined}>

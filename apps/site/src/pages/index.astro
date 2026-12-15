@@ -2,7 +2,7 @@
 import { Button, Badge, Switch } from '@hoon-ds/react';
 import dark from '@hoon-ds/tokens/json/dark';
 import light from '@hoon-ds/tokens/json/light';
-import { ArrowRight, Copy, Check } from '@phosphor-icons/react/ssr';
+import { ArrowRightIcon, CheckIcon, CopyIcon } from '@hoon-ds/icons';
 import { getCollection } from 'astro:content';
 import ComponentGallery from '../components/gallery/ComponentGallery.astro';
 import HeroStage from '../components/landing/HeroStage';
@@ -76,13 +76,13 @@ const featured = ['button', 'field', 'select', 'checkbox', 'switch', 'tabs', 'ac
           {/* 링크라서 React 없이 @hoon-ds/css 클래스만으로 그린다 */}
           <a class="hds-button" data-variant="primary" data-size="lg" href={`${base}/getting-started/introduction/`}>
               문서 시작하기
-              <ArrowRight size={18} weight="bold" aria-hidden="true" />
+              <ArrowRightIcon size={18} weight="bold" aria-hidden="true" />
             </a>
           <div class="copy-chip">
             <code>pnpm add @hoon-ds/react</code>
             <button type="button" class="copy-chip__btn" data-copy={install} aria-label="설치 명령 복사">
-              <Copy size={16} weight="bold" aria-hidden="true" className="copy-icon" />
-              <Check size={16} weight="bold" aria-hidden="true" className="copied-icon" />
+              <CopyIcon size={16} weight="bold" aria-hidden="true" className="copy-icon" />
+              <CheckIcon size={16} weight="bold" aria-hidden="true" className="copied-icon" />
             </button>
           </div>
         </div>
@@ -186,7 +186,7 @@ const featured = ['button', 'field', 'select', 'checkbox', 'switch', 'tabs', 'ac
       </p>
       <ComponentGallery only={featured} variant="featured" />
       <a class="text-link" href={`${base}/components/`}>
-        전체 컴포넌트 보기 <ArrowRight size={16} weight="bold" aria-hidden="true" />
+        전체 컴포넌트 보기 <ArrowRightIcon size={16} weight="bold" aria-hidden="true" />
       </a>
     </div>
   </section>
@@ -199,7 +199,7 @@ const featured = ['button', 'field', 'select', 'checkbox', 'switch', 'tabs', 'ac
         색, 간격, 모션을 CSS 변수로 관리합니다. 브랜드 색 하나를 바꾸면 모든 컴포넌트에 반영됩니다.
       </p>
       <a class="text-link" href={`${base}/foundations/colors/`}>
-        Foundations 보기 <ArrowRight size={16} weight="bold" aria-hidden="true" />
+        Foundations 보기 <ArrowRightIcon size={16} weight="bold" aria-hidden="true" />
       </a>
     </div>
     <div class="mosaic" aria-hidden="true">
@@ -222,14 +222,14 @@ const featured = ['button', 'field', 'select', 'checkbox', 'switch', 'tabs', 'ac
       <div class="install">
         <code>{install}</code>
         <button type="button" class="copy-chip__btn" data-copy={install} aria-label="설치 명령 복사">
-          <Copy size={18} weight="bold" aria-hidden="true" className="copy-icon" />
-          <Check size={18} weight="bold" aria-hidden="true" className="copied-icon" />
+          <CopyIcon size={18} weight="bold" aria-hidden="true" className="copy-icon" />
+          <CheckIcon size={18} weight="bold" aria-hidden="true" className="copied-icon" />
         </button>
       </div>
       {/* 링크라서 React 없이 @hoon-ds/css 클래스만으로 그린다 */}
           <a class="hds-button" data-variant="primary" data-size="lg" href={`${base}/getting-started/introduction/`}>
           문서 시작하기
-          <ArrowRight size={18} weight="bold" aria-hidden="true" />
+          <ArrowRightIcon size={18} weight="bold" aria-hidden="true" />
         </a>
     </div>
   </section>

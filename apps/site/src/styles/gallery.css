@@ -170,6 +170,11 @@
     grid-template-columns: 1fr;
   }
 
+  .gallery__demo {
+    min-height: 7.5rem;
+    padding-block: 1.25rem;
+  }
+
   .gallery[data-variant='featured'] .gallery__card {
     grid-column: auto !important;
   }
@@ -267,6 +272,7 @@
 
 .g-toast {
   display: flex;
+  white-space: nowrap;
   align-items: center;
   gap: 0.5rem;
   font-size: var(--hds-font-size-sm);
@@ -295,38 +301,116 @@
 }
 
 .catalog + .catalog {
-  margin-top: 1rem;
+  margin-top: 3.5rem;
+}
+
+.catalog > h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 0.375rem;
+  margin: 0;
+  font-size: 1.375rem;
+  letter-spacing: -0.02em;
+}
+
+/* 목록 페이지는 넓게 써서 카드를 더 많이 놓는다 */
+main:has(.catalog) {
+  --sl-content-width: 68rem;
+}
+
+.sl-markdown-content .catalog .gallery {
+  grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr));
 }
 
 .catalog__count {
-  margin-left: 0.25rem;
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.5rem;
+  height: 1.375rem;
+  padding-inline: 0.4rem;
+  border-radius: 999px;
+  background: var(--ds-surface-2);
+  box-shadow: inset 0 0 0 1px var(--ds-border);
   color: var(--sl-color-gray-3);
-  font-size: 0.7em;
-  font-weight: 500;
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  transform: translateY(-0.1em);
 }
 
+/* 시트: 작은 화면 위에 오른쪽 패널이 덮인 모습 */
 .g-sheet {
-  display: flex;
-  justify-content: flex-end;
+  position: relative;
   width: 100%;
-  height: 100%;
-  min-height: 7rem;
-  margin: -1.5rem -1.25rem;
-  padding: 0.5rem;
-  background: color-mix(in oklab, var(--hds-color-bg-overlay) 35%, transparent);
+  max-width: 14rem;
+  height: 7.25rem;
+  border: 1px solid var(--hds-color-border-default);
+  border-radius: 10px;
+  background: var(--hds-color-bg-default);
+  overflow: hidden;
+}
+
+.g-sheet__page {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.875rem;
+}
+
+.g-sheet__page span {
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--hds-color-bg-muted);
+}
+
+.g-sheet__page span:nth-child(1) {
+  width: 55%;
+}
+
+.g-sheet__page span:nth-child(2) {
+  width: 80%;
+}
+
+.g-sheet__page span:nth-child(3) {
+  width: 40%;
+}
+
+/* 딤 처리 */
+.g-sheet::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: color-mix(in oklab, var(--hds-color-bg-overlay) 28%, transparent);
 }
 
 .g-sheet__panel {
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: 1;
   display: grid;
   align-content: start;
-  gap: 0.5rem;
+  gap: 0.4rem;
   width: 58%;
-  border-radius: 10px;
+  padding: 0.75rem;
+  border-left: 1px solid var(--hds-color-border-default);
+  background: var(--hds-color-bg-raised);
+  box-shadow: var(--hds-shadow-lg);
+  text-align: start;
+}
+
+.g-sheet__line {
+  height: 0.4rem;
+  border-radius: 999px;
+  background: var(--hds-color-bg-muted);
+}
+
+.g-sheet__line + .g-sheet__line {
+  width: 70%;
 }
 
 .g-sheet__panel .hds-button {
   justify-self: end;
-  margin-top: 0.25rem;
+  margin-top: 0.3rem;
 }
 
 .g-table {
@@ -343,7 +427,41 @@
   line-height: 1.9;
 }
 
-.g-scale {
-  transform: scale(0.82);
-  transform-origin: center;
+/* 스크롤 영역: 정적 썸네일용 가짜 스크롤바 */
+.g-scroll {
+  position: relative;
+  width: 100%;
+  max-width: 12.5rem;
+  border: 1px solid var(--hds-color-border-default);
+  border-radius: 10px;
+  background: var(--hds-color-bg-default);
+}
+
+/* 아래로 더 있다는 것을 옅게 사라지는 끝으로 보여준다 */
+.g-scroll::after {
+  content: '';
+  position: absolute;
+  inset: auto 1px 1px;
+  height: 1.75rem;
+  border-radius: 0 0 9px 9px;
+  background: linear-gradient(to bottom, transparent, var(--hds-color-bg-default));
+  pointer-events: none;
+}
+
+.g-scroll .g-list {
+  padding-inline-end: 1.25rem;
+}
+
+.g-scroll__bar {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.3rem;
+  width: 0.3rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  background: var(--hds-color-border-strong);
+}
+
+.g-pagination .hds-pagination__list {
+  flex-wrap: nowrap;
 }

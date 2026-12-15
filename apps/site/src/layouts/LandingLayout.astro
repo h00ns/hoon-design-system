@@ -7,7 +7,7 @@ import '@hoon-ds/tokens/css';
 import '@hoon-ds/css';
 import '../styles/gallery.css';
 import '../styles/landing.css';
-import { GithubLogo, Moon, Sun } from '@phosphor-icons/react/ssr';
+import { GithubIcon, MoonIcon, SunIcon } from '@hoon-ds/icons';
 import Logo from '../components/Logo.astro';
 
 interface Props {
@@ -67,11 +67,11 @@ const nav = [
         </nav>
         <div class="site-header__actions">
           <a class="icon-link" href="https://github.com/h00ns/hoon-design-system" aria-label="GitHub 저장소">
-            <GithubLogo size={20} weight="fill" aria-hidden="true" />
+            <GithubIcon size={20} weight="fill" aria-hidden="true" />
           </a>
           <button type="button" class="icon-link" data-theme-toggle aria-label="다크 모드" aria-pressed="false">
-            <Sun size={20} weight="bold" aria-hidden="true" className="theme-icon-light" />
-            <Moon size={20} weight="bold" aria-hidden="true" className="theme-icon-dark" />
+            <SunIcon size={20} weight="bold" aria-hidden="true" className="theme-icon-light" />
+            <MoonIcon size={20} weight="bold" aria-hidden="true" className="theme-icon-dark" />
           </button>
         </div>
       </div>

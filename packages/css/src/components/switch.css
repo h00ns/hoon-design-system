@@ -101,16 +101,27 @@
   box-shadow:
     0 0 0 0.5px rgb(16 20 25 / 0.12),
     var(--hds-shadow-sm);
-  transition: translate var(--hds-duration-normal) var(--hds-easing-standard);
+  transition:
+    translate var(--hds-duration-normal) var(--hds-easing-standard),
+    width var(--hds-duration-normal) var(--hds-easing-standard);
+
+  /* 누르는 동안 손잡이가 늘어난다 (이동 거리는 늘어난 만큼 줄인다) */
+  --_stretch: 0px;
+}
+
+.hds-switch__control:active:not([data-disabled]) .hds-switch__thumb {
+  --_stretch: 0.25rem;
+
+  width: calc(var(--_thumb) + var(--_stretch));
 }
 
 .hds-switch__thumb[data-state='checked'] {
-  translate: calc(var(--_track-w) - var(--_thumb) - 2 * var(--_pad)) 0;
+  translate: calc(var(--_track-w) - var(--_thumb) - var(--_stretch) - 2 * var(--_pad)) 0;
 }
 
 /* RTL 에서는 반대 방향으로 움직인다 */
 :dir(rtl) .hds-switch__thumb[data-state='checked'] {
-  translate: calc(-1 * (var(--_track-w) - var(--_thumb) - 2 * var(--_pad))) 0;
+  translate: calc(-1 * (var(--_track-w) - var(--_thumb) - var(--_stretch) - 2 * var(--_pad))) 0;
 }
 
 .hds-switch__control[data-disabled] {

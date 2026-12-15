@@ -623,9 +623,9 @@
 
 /* 키보드 데모 */
 .kb-demo {
-  display: grid;
+  display: flex;
   flex: 1;
-  align-content: center;
+  flex-direction: column;
   gap: 1.75rem;
   margin-top: 0.5rem;
   padding: 1.5rem;
@@ -636,9 +636,42 @@
 }
 
 .kb-demo__controls {
+  margin-bottom: auto;
   display: grid;
   justify-items: start;
   gap: 1.25rem;
+}
+
+.kb-demo__status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 1.75rem;
+  margin: 0;
+  color: var(--hds-color-fg-muted);
+  font-size: 0.8125rem;
+}
+
+.kb-demo__status strong {
+  overflow: hidden;
+  color: var(--hds-color-fg-default);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kb-demo__dot {
+  flex-shrink: 0;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--hds-color-border-strong);
+  transition: background-color 0.2s;
+}
+
+.kb-demo__status[data-active] .kb-demo__dot {
+  background: var(--hds-color-success-icon);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--hds-color-success-icon) 22%, transparent);
 }
 
 .kb-demo .keycap {
@@ -654,7 +687,9 @@
   transform: translateY(3px);
 }
 
+/* 상태 줄은 위에 붙이고, 키캡과 컨트롤은 남은 공간 가운데에 모은다 */
 .kb-demo__keys {
+  margin-top: auto;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.5rem;
@@ -1026,6 +1061,21 @@
 @media (max-width: 36rem) {
   .container {
     padding-inline: 1rem;
+  }
+
+  /* 좁은 화면에서 명령어와 오류 메시지는 잘리지 않고 줄바꿈한다 */
+  .install code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .type-error {
+    padding: 1rem;
+    font-size: 0.75rem;
+  }
+
+  .tk-err {
+    white-space: normal;
   }
 
   .section {

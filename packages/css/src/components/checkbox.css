@@ -88,6 +88,15 @@
 
 .hds-checkbox__indicator {
   display: inline-flex;
+  /* 체크되는 순간 살짝 튀어 오른다 (Indicator 는 체크될 때 마운트된다) */
+  animation: hds-checkbox-in var(--hds-duration-normal) var(--hds-easing-emphasized);
+}
+
+@keyframes hds-checkbox-in {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
 }
 
 .hds-checkbox__icon {
@@ -121,6 +130,10 @@
 @media (prefers-reduced-motion: reduce) {
   .hds-checkbox__control {
     transition-duration: 0s;
+  }
+
+  .hds-checkbox__indicator {
+    animation: none;
   }
 }
 
